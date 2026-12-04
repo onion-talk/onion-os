@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine;
-use chrono::Utc;
+use crate::time_util::utc_now_rfc3339;
 use rand::rngs::OsRng;
 use rand::RngCore;
 use serde::{Deserialize, Serialize};
@@ -356,7 +356,7 @@ impl RelayNodeManager {
                     if persistent {
                         validate_ed25519_v3_keyblob(&fresh_keyblob)?;
                     }
-                    (sid, fresh_keyblob, Utc::now().to_rfc3339(), None)
+                    (sid, fresh_keyblob, utc_now_rfc3339(), None)
                 }
             };
 

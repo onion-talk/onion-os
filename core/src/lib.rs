@@ -1,6 +1,7 @@
 //! OnionOS v1.0.0 Core Library — Consolidated Sovereign Container & Onion Mesh Web Compositor
 
 pub mod files;
+pub mod time_util;
 pub mod forensics;
 pub mod mlkem768;
 pub mod onionshare;

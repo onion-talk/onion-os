@@ -19,7 +19,7 @@ use axum::middleware::{self, Next};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::Router;
-use chrono::Utc;
+use crate::time_util::utc_now_rfc3339;
 use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, TcpStream};
@@ -261,7 +261,7 @@ impl OnionShareController {
 
         let onion_address = format!("{service_id}.onion");
         let onion_url = format!("http://{onion_address}");
-        let started_at = Utc::now().to_rfc3339();
+        let started_at = utc_now_rfc3339();
         let access_code_enabled = clean_code.is_some();
 
         let downloads_count = Arc::new(AtomicU64::new(0));
@@ -566,7 +566,7 @@ async fn ephemeral_upload_handler(
         state.received_files.lock().await.push(ReceivedDropFile {
             name: final_name,
             size_bytes: data.len() as u64,
-            received_at: Utc::now().to_rfc3339(),
+            received_at: utc_now_rfc3339(),
         });
         saved_count += 1;
     }

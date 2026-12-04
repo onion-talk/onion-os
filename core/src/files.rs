@@ -8,7 +8,7 @@ use std::time::UNIX_EPOCH;
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine;
-use chrono::{DateTime, Utc};
+use crate::time_util::{format_unix_secs_rfc3339, utc_now_rfc3339};
 use serde::{Deserialize, Serialize};
 use tokio::sync::Mutex;
 use zeroize::Zeroizing;
@@ -156,7 +156,7 @@ struct VirtualVaultFs {
 
 impl Default for VirtualVaultFs {
     fn default() -> Self {
-        let now = Utc::now().to_rfc3339();
+        let now = utc_now_rfc3339();
         let mut dirs = BTreeMap::new();
         dirs.insert("/".to_owned(), now.clone());
         dirs.insert("/Documents".to_owned(), now.clone());
@@ -240,7 +240,7 @@ impl DualRootFileManager {
             FileRoot::Vault => {
                 let _guard = self.vault_fs_lock.lock().await;
                 let mut vfs = self.load_vault_fs(vault).await?;
-                let now = Utc::now().to_rfc3339();
+                let now = utc_now_rfc3339();
                 let mut cur = String::new();
                 for seg in &segments {
                     cur.push('/');
@@ -590,7 +590,7 @@ impl DualRootFileManager {
                         "Directory already exists at '{norm_path}'"
                     )));
                 }
-                let now = Utc::now().to_rfc3339();
+                let now = utc_now_rfc3339();
                 if segments.len() > 1 {
                     let mut cur = String::new();
                     for seg in &segments[..segments.len() - 1] {
@@ -657,9 +657,8 @@ impl DualRootFileManager {
                 .modified()
                 .ok()
                 .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-                .and_then(|d| DateTime::<Utc>::from_timestamp(d.as_secs() as i64, 0))
-                .map(|dt| dt.to_rfc3339())
-                .unwrap_or_else(|| Utc::now().to_rfc3339());
+                .map(|d| format_unix_secs_rfc3339(d.as_secs() as i64, 0))
+                .unwrap_or_else(|| utc_now_rfc3339());
 
             if emeta.is_dir() {
                 out.push(FileEntryView {

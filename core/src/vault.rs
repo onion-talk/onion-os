@@ -14,7 +14,7 @@ use argon2::{Algorithm, Argon2, Params, Version};
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine;
 use chacha20poly1305::{ChaCha20Poly1305, Nonce as ChaChaNonce};
-use chrono::Utc;
+use crate::time_util::utc_now_rfc3339;
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 use hkdf::Hkdf;
 use rand::rngs::OsRng;
@@ -525,7 +525,7 @@ impl VaultManager {
             let mut salt = [0u8; 32];
             OsRng.fill_bytes(&mut salt);
             let id = derive_identity_from_passphrase(&pass_zeroizing, &salt)?;
-            let now = Utc::now().to_rfc3339();
+            let now = utc_now_rfc3339();
             let session = build_session(
                 salt,
                 id,
@@ -702,7 +702,7 @@ impl VaultManager {
             url: clean_url,
             content: input.content,
             totp_secret: normalized_totp,
-            created_at: Utc::now().to_rfc3339(),
+            created_at: utc_now_rfc3339(),
         };
         let view = record.to_public_view();
         session.items.push(record);
@@ -1477,7 +1477,7 @@ fn persist_session_to_disk(
     let payload = VaultPayload {
         version: VAULT_FORMAT_VERSION,
         created_at: session.created_at.clone(),
-        updated_at: Utc::now().to_rfc3339(),
+        updated_at: utc_now_rfc3339(),
         identity_fingerprint: session.fingerprint.clone(),
         mlkem_pubkey_hex: hex::encode(&session.mlkem_ek),
         x25519_pubkey_hex: hex::encode(session.x25519_pk_bytes),
@@ -1513,7 +1513,7 @@ fn load_existing_vault(
     let mut temp_session = build_session(
         vault_salt,
         id,
-        Utc::now().to_rfc3339(),
+        utc_now_rfc3339(),
         DesktopSettings::default(),
         Vec::new(),
     );
