@@ -40,7 +40,7 @@
 
 The **Onion Mesh** desktop shell runs at `60fps` on the **Obsidian &amp; Cobalt Shield** palette (`#0A0E14` / `#111720` / `#151C26`), combining 6 procedural `<canvas>` wallpapers, 8-edge window resize, 50/50 edge snap, and global search under `default-src 'self'` with zero external CDNs or web fonts. Inside the container, 3 Linux UIDs isolate Tor (`UID 10016 oniontor`), the airgapped browser sandbox (`UID 10015 sandbox`), and the desktop/messenger runtime (`UID 10014 onion`), while boot `iptables`/`ip6tables` rules lock external egress strictly to `--uid-owner 10016` before clearing `CapBnd=0x0` (`NoNewPrivs=1`).
 
-On `/ot/`, OnionOS ships `eriktonon/oniontalk-web:v1.8.2-build75` (`ENVELOPE_V3`, 18-gateway Dual-Ring Rendezvous, 12 MB E2EE attachments, 1x view/listen-once media, `ML-KEM-768` PQC Groups V3, and `OnionVoice`). Operators can also launch or tear down an on-demand S/Kademlia + GossipSub v1.2 Federated Relay (`oniontalk-relay-rs:1.8.2` on `127.0.0.1:8088`) in 1 click using either a disposable RAM `.onion` service or an `OTPQCV2`-persisted identity with instant `otnode1:` voucher issuance.
+On `/ot/`, OnionOS ships `eriktonon/oniontalk-web:v1.8.3-build77` (`ENVELOPE_V3`, 18-gateway Dual-Ring Rendezvous, 12 MB E2EE attachments, 1x view/listen-once media, `ML-KEM-768` PQC Groups V3, and `OnionVoice`). Operators can also launch or tear down an on-demand S/Kademlia + GossipSub v1.2 Federated Relay (`oniontalk-relay-rs:1.8.3` on `127.0.0.1:8088`) in 1 click using either a disposable RAM `.onion` service or an `OTPQCV2`-persisted identity with instant `otnode1:` voucher issuance.
 
 ### Official Docker Hub Images &amp; Immutable Digest (`v1.0.0`)
 
@@ -59,7 +59,7 @@ All 3 tags point to the exact same verified Linux `amd64` container image:
 | **1. Zero-Root `OTPQCV2` Lock Screen** | **2. Side-by-Side `OnionTalk` &amp; On-Demand Federated Relay** |
 | :---: | :---: |
 | <img src="./docs/screenshots/01-lock-screen-vault.png" width="460" alt="OnionOS v1.0.0 Lock Screen" /> | <img src="./docs/screenshots/02-desktop-oniontalk-relay.png" width="460" alt="OnionOS v1.0.0 OnionTalk & Federated Relay" /> |
-| *Procedural 13-node `Onion Mesh` `<canvas>`, centered `#111720` Obsidian card, Argon2id (19 MiB) + `ML-KEM-768` unlock, and live Tor SOCKS5h status.* | *Simultaneous multi-window desktop running `OnionTalk v1.8.2` (`/ot/`) alongside an active `oniontalk-relay-rs` Hidden Service v3 QR &amp; S/Kademlia telemetry.* |
+| *Procedural 13-node `Onion Mesh` `<canvas>`, centered `#111720` Obsidian card, Argon2id (19 MiB) + `ML-KEM-768` unlock, and live Tor SOCKS5h status.* | *Simultaneous multi-window desktop running `OnionTalk v1.8.3` (`/ot/`) alongside an active `oniontalk-relay-rs` Hidden Service v3 QR &amp; S/Kademlia telemetry.* |
 
 | **3. System Quick Settings, 6 Live `Onion Mesh` Themes &amp; Panic Burn** |
 | :---: |

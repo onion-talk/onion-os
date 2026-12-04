@@ -102,8 +102,8 @@ security_sovereign_invariants_gate:
       grep -q "memswap_limit: 2048m" docker-compose.yml
       grep -q "no-new-privileges:true" docker-compose.yml
       grep -q "ONIONOS_RELAY_BIND_PORT=8088" docker-compose.yml
-      grep -q "eriktonon/oniontalk-web:v1.8.2-build75@sha256:fd1e8362472f40efb5bd63b1c51a94f66edd3c0d1b4978162fbf9ffb946c01e6" Dockerfile
-      grep -q "eriktonon/oniontalk-relay-rs:1.8.2@sha256:a12c034159a32edc37a52d083471d274ccc22b293fb0aa921ef1e642a5f59054" Dockerfile
+      grep -q "eriktonon/oniontalk-web:v1.8.3-build77@sha256:d7be86e19b49f7772b62c5ad63b674920e373758d94cb742e62de2ec3cba9f1d" Dockerfile
+      grep -q "eriktonon/oniontalk-relay-rs:1.8.3@sha256:8d86dd9e51eef9feb48a9feb383c7044f2f67bd317dc247774048e1ea249c46e" Dockerfile
       grep -q -- "--sport 8430" entrypoint.sh
       grep -q -- "--uid-owner 10016 -j ACCEPT" entrypoint.sh
       grep -q -- "--reuid=10015" entrypoint.sh
