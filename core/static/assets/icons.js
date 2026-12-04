@@ -10,20 +10,44 @@
   let gradSeq = 0;
 
   const APP_SVGS = {
-    oniontalk: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    oniontalk: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
       <defs>
-        <linearGradient id="ot-bg-__UID__" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#233042"/>
-          <stop offset="52%" stop-color="#172130"/>
-          <stop offset="100%" stop-color="#101722"/>
+        <radialGradient id="ot-bg-__UID__" cx="50%" cy="68%" r="65%">
+          <stop offset="0%" stop-color="#9333EA"/>
+          <stop offset="55%" stop-color="#581C87"/>
+          <stop offset="100%" stop-color="#2E1065"/>
+        </radialGradient>
+        <linearGradient id="ot-rim-__UID__" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+          <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
         </linearGradient>
+        <linearGradient id="ot-gloss-__UID__" x1="128" y1="16" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+        </linearGradient>
+        <linearGradient id="ot-white-__UID__" x1="128" y1="44" x2="128" y2="206" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#EDE9FE"/>
+        </linearGradient>
+        <linearGradient id="ot-core-__UID__" x1="128" y1="74" x2="128" y2="184" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6D28D9"/>
+          <stop offset="100%" stop-color="#3B0764"/>
+        </linearGradient>
+        <clipPath id="ot-clip-__UID__">
+          <rect x="16" y="16" width="224" height="224" rx="52"/>
+        </clipPath>
       </defs>
-      <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#ot-bg-__UID__)" stroke="#33455C" stroke-width="8"/>
-      <path fill="#FFFFFF" d="M 264,96 C 344,96 408,160 408,240 C 408,320 344,384 264,384 C 238,384 214,377 192,366 C 163,384 128,393 118,394 C 114,394 112,390 114,386 C 124,365 136,342 134,326 C 124,300 118,271 118,240 C 118,160 184,96 264,96 Z"/>
-      <path d="M 226,220 L 226,178 C 226,154 239,136 264,136 C 289,136 302,154 302,178 L 302,220" fill="none" stroke="#1B2838" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill="#1B2838" d="M 212,216 C 212,208 218,202 226,202 L 302,202 C 310,202 316,208 316,216 L 316,264 C 316,294 292,316 264,316 C 236,316 212,294 212,264 Z"/>
-      <circle cx="264" cy="245" r="9.5" fill="#5899FF"/>
-      <path fill="#5899FF" d="M 259.5,245 L 256.5,272 C 256.5,275.5 259.5,278 264,278 C 268.5,278 271.5,275.5 271.5,272 L 268.5,245 Z"/>
+      <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#ot-bg-__UID__)"/>
+      <path d="M16 16H240V106Q128 138 16 106Z" fill="url(#ot-gloss-__UID__)" clip-path="url(#ot-clip-__UID__)"/>
+      <rect x="17.5" y="17.5" width="221" height="221" rx="50.5" stroke="url(#ot-rim-__UID__)" stroke-width="3"/>
+      <path d="M128 49.5C136 91.5 196 101.5 196 149.5C196 183.5 166 205.5 128 205.5C114 205.5 104 203.5 96 199.5Q78 211.5 62 211.5Q74 199.5 76 183.5C65 173.5 60 162.5 60 149.5C60 101.5 120 91.5 128 49.5Z" fill="#0F0524" fill-opacity="0.34"/>
+      <path d="M128 44C136 86 196 96 196 144C196 178 166 200 128 200C114 200 104 198 96 194Q78 206 62 206Q74 194 76 178C65 168 60 157 60 144C60 96 120 86 128 44Z" fill="url(#ot-white-__UID__)"/>
+      <path d="M128 74C134 102 176 110 176 144C176 168 155 184 128 184C101 184 80 168 80 144C80 110 122 102 128 74Z" fill="url(#ot-core-__UID__)"/>
+      <path d="M128 102C132 120 158 124 158 145C158 160 145 170 128 170C111 170 98 160 98 145C98 124 124 120 128 102Z" fill="#FFFFFF"/>
+      <circle cx="114" cy="147" r="4.2" fill="#4C1D95"/>
+      <circle cx="128" cy="147" r="4.2" fill="#4C1D95"/>
+      <circle cx="142" cy="147" r="4.2" fill="#4C1D95"/>
     </svg>`,
 
     browser: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
