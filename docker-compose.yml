@@ -63,7 +63,7 @@ services:
       retries: 3
 
   oniontalk-messenger:
-    image: eriktonon/oniontalk-web:v1.8.3-build77@sha256:d7be86e19b49f7772b62c5ad63b674920e373758d94cb742e62de2ec3cba9f1d
+    image: eriktonon/oniontalk-web:v1.8.4-build78@sha256:e80ce0b015f091b430e8f5a0df002403165f27eda3b6f6ad259fb38d625380bd
     container_name: oniontalk-messenger
     profiles:
       - whonix-split

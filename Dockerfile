@@ -28,14 +28,14 @@ RUN cargo build --release && \
     sha256sum /usr/local/bin/onion-os > /dist/manifest.sha256
 
 # =============================================================================
-# Stage 2: Embedded OnionTalk P2P Post-Quantum Client (v1.8.3-build77 SHA-256)
+# Stage 2: Embedded OnionTalk P2P Post-Quantum Client (v1.8.4-build78 SHA-256)
 # =============================================================================
-FROM eriktonon/oniontalk-web:v1.8.3-build77@sha256:d7be86e19b49f7772b62c5ad63b674920e373758d94cb742e62de2ec3cba9f1d AS oniontalk_bin
+FROM eriktonon/oniontalk-web:v1.8.4-build78@sha256:e80ce0b015f091b430e8f5a0df002403165f27eda3b6f6ad259fb38d625380bd AS oniontalk_bin
 
 # =============================================================================
-# Stage 3: Embedded OnionTalk Federated Relay Binary (v1.8.2 SHA-256)
+# Stage 3: Embedded OnionTalk Federated Relay Binary (v1.8.4 SHA-256)
 # =============================================================================
-FROM eriktonon/oniontalk-relay-rs:1.8.3@sha256:8d86dd9e51eef9feb48a9feb383c7044f2f67bd317dc247774048e1ea249c46e AS oniontalk_relay_bin
+FROM eriktonon/oniontalk-relay-rs:1.8.4@sha256:2e2017c54c93ad712f207db1769aaf5814a9d834bfb69fc985e60a32815c977b AS oniontalk_relay_bin
 
 # =============================================================================
 # Stage 4: Sovereign Debian Bookworm Runtime (Tor 0.4.9.x PoW + 3-UID + Onion Mesh)
@@ -47,7 +47,7 @@ LABEL org.opencontainers.image.title="OnionOS 1.0.0 (Onion Mesh Sovereign Tor PQ
       org.opencontainers.image.vendor="OnionTalk Project" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.source="https://github.com/onion-talk/onion-os" \
-      org.opencontainers.image.description="Consolidated Amnesic Tor 0.4.9.x Equi-X PoW & Post-Quantum Linux Workstation (Onion Mesh Desktop, 3-UID Isolation, Netfilter Fail-Closed Lock, OnionTalk v1.8.3, On-Demand Federated Relay & OTPQCV2 Vault)"
+      org.opencontainers.image.description="Consolidated Amnesic Tor 0.4.9.x Equi-X PoW & Post-Quantum Linux Workstation (Onion Mesh Desktop, 3-UID Isolation, Netfilter Fail-Closed Lock, OnionTalk v1.8.4, On-Demand Federated Relay & OTPQCV2 Vault)"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -118,7 +118,7 @@ RUN apt-get update && apt-get dist-upgrade -y && apt-get install -y --no-install
     printf '%s\n' \
         '==========================================================================' \
         '  OnionOS 1.0.0 — Onion Mesh Sovereign Amnesic Tor v3 & Post-Quantum Linux' \
-        '  Tor Stack : Tor 0.4.9.x (Equi-X PoW) | OnionTalk v1.8.3 + Relay 1.8.2' \
+        '  Tor Stack : Tor 0.4.9.x (Equi-X PoW) | OnionTalk v1.8.4 + Relay 1.8.4' \
         '  Netfilter : OUTPUT locked to lo + UID 10016 (oniontor) | CapBnd=0x0' \
         '  Workspace : /home/onion (RAM tmpfs, zero swap, core dumps disabled)' \
         '  CLI Suite : onion-pqc | onion-clean | onion-osint | gpg | qrencode' \
