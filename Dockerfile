@@ -86,6 +86,8 @@ RUN apt-get update && apt-get dist-upgrade -y && apt-get install -y --no-install
         file \
         procps \
         netcat-openbsd \
+    && apt-get install -y --only-upgrade --no-install-recommends firefox-esr \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' firefox-esr)" ge "153.9.0esr-1~deb12u1" \
     && rm -rf /var/lib/apt/lists/* && \
     groupadd -g 10016 oniontor && \
     useradd -u 10016 -g 10016 -d /var/lib/tor -s /usr/sbin/nologin oniontor && \
